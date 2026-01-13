@@ -28,9 +28,6 @@ from transformers import (
 from transformers.optimization import Adafactor
 
 
-# -----------------------
-# USER CONFIG
-# -----------------------
 TEACHER_PATH = "llama3_8b"                      
 STUDENT_PATH = "llama3_4b_like_recovered_clean"
 OUT_PATH     = "llama3_4b_like_distilled"
@@ -38,7 +35,7 @@ OUT_PATH     = "llama3_4b_like_distilled"
 DATASET_NAME  = "HuggingFaceH4/ultrachat_200k"
 DATASET_SPLIT = "train_sft[:100_000]"           #adjust
 
-MAX_LENGTH = 768                                 #768 is safer than 1024 on 24GB while doing KD
+MAX_LENGTH = 768 #768 is safer than 1024 on 24GB while doing KD
 BATCH_SIZE = 1
 GRAD_ACCUM = 16
 
@@ -46,22 +43,19 @@ EPOCHS = 1
 LR = 5e-6
 WARMUP_RATIO = 0.03
 
-# KD
+#KD
 ALPHA_KD = 0.7
 TEMPERATURE = 2.0
-TOPK = 128                                       #128 is a good tradeoff for memory/quality
+TOPK = 128
 
-# Devices
 TEACHER_DEVICE = "cuda:0"
 STUDENT_DEVICE = "cuda:1"
 
-# Precision
 USE_BF16 = True
 USE_FP16 = False
 
-# Logging & saving
 LOG_EVERY = 25
-SAVE_EVERY_STEPS = 0                             #0 disables intermediate saves
+SAVE_EVERY_STEPS = 0 
 
 
 @dataclass
@@ -174,7 +168,6 @@ def main():
         pin_memory=True,
     )
 
-    #Mem-light optimizer: Adafactor
     optim = Adafactor(
         student.parameters(),
         lr=LR,
